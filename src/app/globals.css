@@ -98,6 +98,16 @@ body {
   outline-offset: 2px;
 }
 
+/* Hide horizontal scrollbar on interactive editorial filmstrip */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom sleek dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

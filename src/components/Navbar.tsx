@@ -10,8 +10,7 @@ const NAV_ITEMS = [
   { label: "Beranda", href: "#beranda" },
   { label: "Tentang", href: "#tentang" },
   { label: "Kategori", href: "#kategori" },
-  { label: "Pendaftaran", href: "#pendaftaran" },
-  { label: "Recap", href: "#recap" },
+  { label: "Dokumentasi", href: "#recap" },
 ] as const;
 
 export function Navbar() {
@@ -49,7 +48,7 @@ export function Navbar() {
             : "bg-canyon-obsidian/90 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <a
             href="#beranda"
             className="group inline-flex items-center gap-3 text-desert-parchment focus-visible:outline-eclipse-gold"
@@ -57,9 +56,9 @@ export function Navbar() {
             <Image
               src={EVENT_CONFIG.assets.dfuMark}
               alt="Logo Dance From Udinus"
-              width={28}
-              height={28}
-              className="h-7 w-7 object-contain opacity-95 transition-opacity duration-150 group-hover:opacity-100"
+              width={26}
+              height={26}
+              className="h-6.5 w-6.5 object-contain opacity-95 transition-opacity duration-150 group-hover:opacity-100"
               priority
             />
             <span className="font-display text-sm sm:text-base font-semibold tracking-[0.14em] text-desert-parchment">
@@ -67,9 +66,14 @@ export function Navbar() {
             </span>
           </a>
 
+          {/* Exhibition center editorial caption on large screens */}
+          <p className="hidden lg:block text-xs tracking-wide text-muted-sand">
+            k-pop &amp; modern dance — {EVENT_CONFIG.brand.festival.toLowerCase()}
+          </p>
+
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-8"
+            className="hidden md:flex items-center gap-7"
           >
             {NAV_ITEMS.map((item) => (
               <a
@@ -84,7 +88,7 @@ export function Navbar() {
               href="#kategori"
               className="rounded-[4px] bg-solar-amber px-4 py-2 text-sm font-semibold text-canyon-obsidian transition-all duration-150 hover:bg-eclipse-gold active:scale-[0.98]"
             >
-              Daftar Sekarang
+              Daftar
             </a>
           </nav>
 
@@ -169,14 +173,14 @@ export function Navbar() {
                     alt="Dance From Udinus"
                     width={24}
                     height={24}
-                    className="h-6 w-auto object-contain opacity-80"
+                    className="h-6 w-auto object-contain opacity-85"
                   />
                   <Image
                     src={EVENT_CONFIG.assets.dinusFestLogo}
                     alt="Dinus Fest 2027"
                     width={36}
                     height={30}
-                    className="h-7 w-auto object-contain opacity-90"
+                    className="h-7 w-auto object-contain opacity-95"
                   />
                 </div>
                 <a

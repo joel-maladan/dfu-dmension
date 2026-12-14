@@ -2,7 +2,6 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
 import { CategorySection } from "@/components/CategorySection";
-import { RegistrationSection } from "@/components/RegistrationSection";
 import { RecapSection } from "@/components/RecapSection";
 import { Footer } from "@/components/Footer";
 
@@ -14,7 +13,6 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <CategorySection />
-        <RegistrationSection />
         <RecapSection />
       </main>
       <Footer />

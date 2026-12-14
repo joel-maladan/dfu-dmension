@@ -76,7 +76,7 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Bottom Editorial Intro & Focused Actions */}
+      {/* Bottom Exhibition Bar */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-10 pt-64 sm:px-6 sm:pb-12 md:pt-72 lg:px-8 lg:pb-14">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-lg">
@@ -100,10 +100,12 @@ export function HeroSection() {
               Daftar Sekarang
             </a>
             <a
-              href="#pendaftaran"
+              href={EVENT_CONFIG.defaultLinks.juklakUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center whitespace-nowrap rounded-[4px] bg-dune-elevated/90 px-6 py-3.5 text-sm font-medium text-desert-parchment backdrop-blur-xs transition-all duration-150 hover:bg-canyon-umber active:scale-[0.98]"
             >
-              Ketentuan &amp; Detail Acara
+              Juklak &amp; Juknis
             </a>
           </div>
         </div>
