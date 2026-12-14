@@ -1,16 +1,10 @@
-import { ArrowUpRight, FileText, ExternalLink, ClipboardList } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { EVENT_CONFIG, type RegistrationLinks } from "@/data/event";
 
 interface RegistrationActionStackProps {
   links: RegistrationLinks;
   compact?: boolean;
 }
-
-const STEP_ICONS = {
-  dinusFestUrl: ExternalLink,
-  gformUrl: ClipboardList,
-  juklakUrl: FileText,
-} as const;
 
 export function RegistrationActionStack({
   links,
@@ -20,19 +14,18 @@ export function RegistrationActionStack({
     <div className="flex flex-col gap-3">
       {EVENT_CONFIG.registrationSteps.map((step) => {
         const href = links[step.linkKey];
-        const Icon = STEP_ICONS[step.linkKey];
 
-        const variantClasses =
+        const surfaceClasses =
           step.variant === "primary"
-            ? "bg-solar-amber text-canyon-obsidian border-solar-amber hover:bg-eclipse-gold hover:border-eclipse-gold"
+            ? "bg-solar-amber text-canyon-obsidian hover:bg-eclipse-gold"
             : step.variant === "secondary"
-              ? "bg-canyon-umber text-desert-parchment border-eclipse-gold/45 hover:border-eclipse-gold hover:bg-[#361A0D]"
-              : "bg-canyon-obsidian text-desert-parchment border-hairline-gold hover:border-eclipse-gold hover:bg-dune-shadow";
+              ? "bg-canyon-umber text-desert-parchment hover:bg-[#381D10]"
+              : "bg-dune-elevated text-desert-parchment hover:bg-canyon-umber";
 
-        const badgeClasses =
+        const numberClasses =
           step.variant === "primary"
-            ? "border-canyon-obsidian/25 bg-canyon-obsidian/10 text-canyon-obsidian"
-            : "border-hairline-gold bg-canyon-obsidian/60 text-eclipse-gold";
+            ? "text-canyon-obsidian/70"
+            : "text-eclipse-gold";
 
         const subtitleClasses =
           step.variant === "primary"
@@ -45,32 +38,32 @@ export function RegistrationActionStack({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group flex items-start justify-between gap-4 rounded-[4px] border transition-all duration-150 active:scale-[0.985] ${
+            className={`group flex items-start justify-between gap-4 rounded-[4px] transition-all duration-150 active:scale-[0.985] ${
               compact ? "px-4 py-3.5" : "px-5 py-4"
-            } ${variantClasses}`}
+            } ${surfaceClasses}`}
           >
-            <div className="flex items-start gap-3.5">
+            <div className="flex items-baseline gap-4 min-w-0">
               <span
-                className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border text-xs font-semibold tabular-nums ${badgeClasses}`}
+                className={`shrink-0 font-display text-xs font-semibold tracking-wider tabular-nums ${numberClasses}`}
               >
                 {step.stepNumber}
               </span>
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm sm:text-base font-semibold leading-snug">
-                    {step.title}
-                  </span>
-                </div>
-                <p className={`mt-0.5 text-xs sm:text-sm leading-snug ${subtitleClasses}`}>
+                <span className="block text-sm sm:text-base font-semibold leading-snug">
+                  {step.title}
+                </span>
+                <span
+                  className={`mt-0.5 block text-xs sm:text-sm leading-snug ${subtitleClasses}`}
+                >
                   {step.subtitle}
-                </p>
+                </span>
               </div>
             </div>
 
-            <div className="mt-1 flex shrink-0 items-center gap-1.5 opacity-80 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100">
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </div>
+            <ArrowUpRight
+              className="mt-1 h-4 w-4 shrink-0 opacity-75 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+              aria-hidden="true"
+            />
           </a>
         );
       })}

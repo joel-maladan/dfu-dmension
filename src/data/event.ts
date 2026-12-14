@@ -71,12 +71,12 @@ export const EVENT_CONFIG = {
     subtitle: "K-Pop & Modern Dance Competition",
     organizer: "Dance From Udinus",
     organizerShort: "DFU",
-    festival: "Dinus Fest",
+    festival: "Dinus Fest 2027",
     university: "Universitas Dian Nuswantoro",
-    copyrightYear: "2026",
+    copyrightYear: "2027",
     heroDescription:
-      "Kompetisi K-Pop & Modern Dance persembahan Dance From Udinus (DFU) dalam rangkaian Dinus Fest, Universitas Dian Nuswantoro. Tunjukkan karakter, koreografi, dan energi panggung terbaikmu.",
-    aboutTitle: "Panggung K-Pop & Modern Dance di Jantung Dinus Fest",
+      "Kompetisi K-Pop & Modern Dance persembahan Dance From Udinus (DFU) dalam rangkaian Dinus Fest 2027, Universitas Dian Nuswantoro. Tunjukkan karakter, koreografi, dan energi panggung terbaikmu.",
+    aboutTitle: "Panggung K-Pop & Modern Dance di Jantung Dinus Fest 2027",
     aboutParagraphs: [
       "D'MENSION merupakan kompetisi tahunan dari UKM Dance From Udinus (DFU) yang mempertemukan dancer berbakat dari berbagai kota dalam dua divisi utama: Group dan Solo.",
       "Mengusung atmosfer gurun yang membara — Bring The Heat, Own The Beat — tahun ini D'MENSION kembali menghadirkan ruang ekspresi bagi penari K-Pop Dance Cover maupun Modern Dance untuk menguasai panggung dan merebut gelar juara.",
@@ -86,6 +86,9 @@ export const EVENT_CONFIG = {
   assets: {
     heroDesktop: "/images/hero-desktop.jpg",
     heroMobile: "/images/hero-mobile.jpg",
+    dfuMark: "/images/logos/dfu-mark.png",
+    dfuFull: "/images/logos/dfu-full.png",
+    dinusFestLogo: "/images/logos/dinus-fest-2027.png",
   },
 
   highlights: [

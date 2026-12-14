@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowDownRight } from "lucide-react";
 import { EVENT_CONFIG } from "@/data/event";
 
 const SAND_PARTICLES = [
@@ -13,8 +12,6 @@ const SAND_PARTICLES = [
   { left: "72%", top: "60%", size: 3, delay: "5s", duration: "12.5s" },
   { left: "81%", top: "69%", size: 2, delay: "2.9s", duration: "10.5s" },
   { left: "89%", top: "56%", size: 2, delay: "0.4s", duration: "14.5s" },
-  { left: "24%", top: "82%", size: 2, delay: "3.7s", duration: "11s" },
-  { left: "67%", top: "80%", size: 2, delay: "1.5s", duration: "12s" },
 ] as const;
 
 export function HeroSection() {
@@ -23,7 +20,7 @@ export function HeroSection() {
       id="beranda"
       className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-canyon-obsidian"
     >
-      {/* Responsive Dune Key Visuals: Landscape on Desktop, Portrait on Mobile */}
+      {/* Responsive Dune Key Visuals positioned cleanly below the 64px navbar */}
       <div className="pointer-events-none absolute inset-x-0 top-16 bottom-0 select-none">
         <Image
           src={EVENT_CONFIG.assets.heroDesktop}
@@ -42,7 +39,7 @@ export function HeroSection() {
           className="block md:hidden object-contain object-top"
         />
 
-        {/* Subtle top blend seam below navbar */}
+        {/* Subtle seam melt below navbar */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-canyon-obsidian/80 to-transparent"
@@ -51,7 +48,7 @@ export function HeroSection() {
         {/* Signature Moment: Subtle Golden Eclipse Breathing Glow */}
         <div
           aria-hidden="true"
-          className="animate-eclipse-pulse absolute left-1/2 top-[56%] md:top-[58%] h-[320px] w-[320px] md:h-[440px] md:w-[440px] rounded-full bg-[radial-gradient(circle,rgba(246,182,75,0.28)_0%,rgba(232,141,42,0.1)_46%,transparent_72%)] blur-2xl"
+          className="animate-eclipse-pulse absolute left-1/2 top-[56%] md:top-[58%] h-[320px] w-[320px] md:h-[440px] md:w-[440px] rounded-full bg-[radial-gradient(circle,rgba(246,182,75,0.26)_0%,rgba(232,141,42,0.08)_46%,transparent_72%)] blur-2xl"
         />
 
         {/* Signature Moment: Delicate Floating Desert Dust */}
@@ -59,7 +56,7 @@ export function HeroSection() {
           {SAND_PARTICLES.map((particle, index) => (
             <span
               key={index}
-              className="animate-sand-drift absolute rounded-full bg-eclipse-gold/75"
+              className="animate-sand-drift absolute rounded-full bg-eclipse-gold/70"
               style={{
                 left: particle.left,
                 top: particle.top,
@@ -72,21 +69,16 @@ export function HeroSection() {
           ))}
         </div>
 
-        {/* Bottom-up Canyon Obsidian Gradient: keeps poster title & golden moon clear */}
+        {/* Smooth bottom-up gradient into Canyon Obsidian */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[56%] sm:h-[48%] bg-gradient-to-t from-canyon-obsidian via-canyon-obsidian/88 to-transparent"
-        />
-        {/* Subtle edge vignette for legibility */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_54%,rgba(12,7,4,0.58)_100%)]"
+          className="absolute inset-x-0 bottom-0 h-[56%] sm:h-[46%] bg-gradient-to-t from-canyon-obsidian via-canyon-obsidian/88 to-transparent"
         />
       </div>
 
-      {/* Bottom Content & Quick Actions */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-8 pt-64 sm:px-6 sm:pb-10 md:pt-72 lg:px-8 lg:pb-12">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      {/* Bottom Editorial Intro & Focused Actions */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-10 pt-64 sm:px-6 sm:pb-12 md:pt-72 lg:px-8 lg:pb-14">
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-lg">
             <h1 className="sr-only">
               {EVENT_CONFIG.brand.eventName} — {EVENT_CONFIG.brand.tagline} (
@@ -100,26 +92,18 @@ export function HeroSection() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:flex-nowrap lg:shrink-0 lg:justify-end">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:shrink-0">
             <a
               href="#kategori"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-[4px] bg-solar-amber px-5 py-3.5 text-sm font-semibold text-canyon-obsidian transition-all duration-150 hover:bg-eclipse-gold active:scale-[0.98]"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-[4px] bg-solar-amber px-6 py-3.5 text-sm font-semibold text-canyon-obsidian transition-all duration-150 hover:bg-eclipse-gold active:scale-[0.98]"
             >
               Daftar Sekarang
             </a>
             <a
-              href="#kategori"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-hairline-gold bg-canyon-obsidian/80 px-4 py-3.5 text-sm font-medium text-desert-parchment backdrop-blur-xs transition-all duration-150 hover:border-eclipse-gold hover:bg-dune-shadow active:scale-[0.98]"
-            >
-              <span>Kategori Lomba</span>
-              <ArrowDownRight className="h-4 w-4 text-eclipse-gold" />
-            </a>
-            <a
               href="#pendaftaran"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-hairline-gold bg-canyon-obsidian/80 px-4 py-3.5 text-sm font-medium text-desert-parchment backdrop-blur-xs transition-all duration-150 hover:border-eclipse-gold hover:bg-dune-shadow active:scale-[0.98]"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-[4px] bg-dune-elevated/90 px-6 py-3.5 text-sm font-medium text-desert-parchment backdrop-blur-xs transition-all duration-150 hover:bg-canyon-umber active:scale-[0.98]"
             >
-              <span>Ketentuan &amp; Detail Acara</span>
-              <ArrowDownRight className="h-4 w-4 text-eclipse-gold" />
+              Ketentuan &amp; Detail Acara
             </a>
           </div>
         </div>

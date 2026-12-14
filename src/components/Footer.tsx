@@ -1,6 +1,6 @@
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, EVENT_CONFIG, type SocialLink } from "@/data/event";
-import { DfuLogo } from "./DfuLogo";
 
 function SocialIcon({ platform }: { platform: SocialLink["platform"] }) {
   if (platform === "youtube") {
@@ -49,24 +49,33 @@ function SocialIcon({ platform }: { platform: SocialLink["platform"] }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-hairline-gold bg-canyon-obsidian text-desert-parchment">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
-          {/* Brand Column */}
+    <footer className="border-t border-hairline-subtle bg-dune-shadow/55 text-desert-parchment">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+          {/* Brand Column with Official DFU & Dinus Fest 2027 Logos */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3">
-              <DfuLogo size={34} className="text-eclipse-gold" />
-              <div>
-                <p className="font-display text-lg font-semibold tracking-[0.12em] text-desert-parchment">
-                  {EVENT_CONFIG.brand.organizer.toUpperCase()}
-                </p>
-                <p className="text-xs text-muted-sand">
-                  {EVENT_CONFIG.brand.eventName} — {EVENT_CONFIG.brand.festival}
-                </p>
-              </div>
+            <div className="flex items-center gap-6">
+              <Image
+                src={EVENT_CONFIG.assets.dfuFull}
+                alt="Dance From Udinus (DFU)"
+                width={110}
+                height={116}
+                className="h-14 w-auto object-contain opacity-95"
+              />
+              <span
+                aria-hidden="true"
+                className="h-10 w-px bg-hairline-subtle"
+              />
+              <Image
+                src={EVENT_CONFIG.assets.dinusFestLogo}
+                alt="Dinus Fest 2027"
+                width={120}
+                height={101}
+                className="h-12 w-auto object-contain"
+              />
             </div>
 
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-sand">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-sand">
               Unit Kegiatan Mahasiswa tari modern &amp; K-Pop{" "}
               {EVENT_CONFIG.brand.university}. Menghadirkan panggung kompetisi
               dan karya visual bagi generasi dancer muda.
@@ -76,7 +85,7 @@ export function Footer() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-[4px] border border-hairline-gold bg-dune-shadow px-4 py-2.5 text-sm font-medium text-eclipse-gold transition-colors hover:border-eclipse-gold hover:bg-canyon-umber"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-eclipse-gold transition-colors hover:text-desert-parchment"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Contact Person Panitia</span>
@@ -88,43 +97,33 @@ export function Footer() {
             <h2 className="font-display text-sm font-semibold tracking-wider text-desert-parchment">
               Projects
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-sand">
+            <ul className="mt-4 space-y-3 text-sm text-muted-sand">
               {EVENT_CONFIG.footer.projects.map((project) => (
-                <li key={project} className="flex items-start gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1 w-2.5 shrink-0 bg-solar-amber"
-                  />
-                  <span>{project}</span>
-                </li>
+                <li key={project}>{project}</li>
               ))}
             </ul>
           </div>
 
-          {/* Social Platforms Column */}
+          {/* Social Platforms Column — clean unboxed typographic links */}
           <div className="md:col-span-4">
             <h2 className="font-display text-sm font-semibold tracking-wider text-desert-parchment">
               Subscribe to our Platform.
             </h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-3">
               {EVENT_CONFIG.footer.socials.map((social) => (
                 <li key={social.platform}>
                   <a
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-[4px] border border-hairline-gold bg-dune-shadow px-3.5 py-2.5 text-sm text-muted-sand transition-colors hover:border-eclipse-gold hover:text-desert-parchment"
+                    className="group inline-flex items-center gap-3 text-sm text-muted-sand transition-colors hover:text-desert-parchment"
                   >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <span className="text-eclipse-gold">
-                        <SocialIcon platform={social.platform} />
-                      </span>
-                      <span className="truncate">{social.handle}</span>
+                    <span className="text-eclipse-gold transition-transform duration-150 group-hover:scale-105">
+                      <SocialIcon platform={social.platform} />
                     </span>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-muted-sand transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-eclipse-gold"
-                      aria-hidden="true"
-                    />
+                    <span className="underline-offset-4 group-hover:underline">
+                      {social.handle}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -132,7 +131,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-hairline-gold pt-6 text-xs text-muted-sand sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-hairline-subtle pt-7 text-xs text-muted-sand sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {EVENT_CONFIG.brand.copyrightYear} {EVENT_CONFIG.brand.organizer}{" "}
             ({EVENT_CONFIG.brand.organizerShort}). All rights reserved.

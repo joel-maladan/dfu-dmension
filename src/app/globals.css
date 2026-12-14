@@ -2,24 +2,27 @@
 
 :root {
   --canyon-obsidian: #0c0704;
-  --dune-shadow: #160d08;
-  --canyon-umber: #2a140a;
+  --dune-shadow: #150d08;
+  --dune-elevated: #1e120b;
+  --canyon-umber: #2a160c;
   --desert-parchment: #f4e8d1;
-  --muted-sand: #b89f82;
+  --muted-sand: #ae977c;
   --solar-amber: #e88d2a;
   --eclipse-gold: #f6b64b;
-  --hairline-gold: rgba(246, 182, 75, 0.22);
-  --hairline-gold-strong: rgba(246, 182, 75, 0.48);
+  --hairline-subtle: rgba(244, 232, 209, 0.08);
+  --hairline-gold: rgba(246, 182, 75, 0.16);
 }
 
 @theme inline {
   --color-canyon-obsidian: var(--canyon-obsidian);
   --color-dune-shadow: var(--dune-shadow);
+  --color-dune-elevated: var(--dune-elevated);
   --color-canyon-umber: var(--canyon-umber);
   --color-desert-parchment: var(--desert-parchment);
   --color-muted-sand: var(--muted-sand);
   --color-solar-amber: var(--solar-amber);
   --color-eclipse-gold: var(--eclipse-gold);
+  --color-hairline-subtle: var(--hairline-subtle);
   --color-hairline-gold: var(--hairline-gold);
   --font-display: var(--font-cinzel), Georgia, serif;
   --font-editorial: var(--font-cormorant), Georgia, serif;
