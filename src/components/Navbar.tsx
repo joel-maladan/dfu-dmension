@@ -1,0 +1,173 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { DfuLogo } from "./DfuLogo";
+import { EVENT_CONFIG } from "@/data/event";
+
+const NAV_ITEMS = [
+  { label: "Beranda", href: "#beranda" },
+  { label: "Tentang", href: "#tentang" },
+  { label: "Kategori", href: "#kategori" },
+  { label: "Pendaftaran", href: "#pendaftaran" },
+  { label: "Recap", href: "#recap" },
+] as const;
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 28);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
+
+  return (
+    <>
+      <header
+        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
+          scrolled
+            ? "bg-canyon-obsidian/95 backdrop-blur-md border-b border-hairline-gold"
+            : "bg-canyon-obsidian/90 backdrop-blur-sm border-b border-hairline-gold/25"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <a
+            href="#beranda"
+            className="group inline-flex items-center gap-2.5 text-desert-parchment focus-visible:outline-eclipse-gold"
+          >
+            <DfuLogo
+              size={28}
+              className="text-eclipse-gold transition-transform duration-150 group-hover:scale-105"
+            />
+            <span className="font-display text-sm sm:text-base font-semibold tracking-[0.14em] text-desert-parchment">
+              {EVENT_CONFIG.brand.eventName}
+            </span>
+          </a>
+
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden md:flex items-center gap-7"
+          >
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm font-medium text-muted-sand transition-colors duration-150 hover:text-desert-parchment"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="#kategori"
+              className="rounded-[4px] bg-solar-amber px-4 py-2 text-sm font-semibold text-canyon-obsidian transition-all duration-150 hover:bg-eclipse-gold active:scale-[0.98]"
+            >
+              Daftar Sekarang
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="inline-flex md:hidden items-center justify-center rounded-[4px] border border-hairline-gold bg-canyon-obsidian/70 p-2 text-desert-parchment transition-colors hover:border-eclipse-gold active:scale-[0.97]"
+            aria-label="Buka menu navigasi"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <div
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu navigasi mobile"
+            className="fixed inset-0 z-50 md:hidden"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
+              className="absolute inset-0 bg-canyon-obsidian/80 backdrop-blur-sm"
+            />
+
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.26, ease: [0.23, 1, 0.32, 1] }}
+              className="absolute inset-y-0 right-0 flex w-[82%] max-w-xs flex-col border-l border-hairline-gold bg-canyon-obsidian p-6"
+            >
+              <div className="flex items-center justify-between border-b border-hairline-gold pb-4">
+                <div className="flex items-center gap-2.5">
+                  <DfuLogo size={26} className="text-eclipse-gold" />
+                  <span className="font-display text-sm font-semibold tracking-[0.14em] text-desert-parchment">
+                    {EVENT_CONFIG.brand.eventName}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-[4px] border border-hairline-gold p-1.5 text-muted-sand hover:border-eclipse-gold hover:text-desert-parchment"
+                  aria-label="Tutup menu navigasi"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <nav className="mt-6 flex flex-col gap-1" aria-label="Menu mobile">
+                {NAV_ITEMS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-[4px] px-3 py-3 text-base font-medium text-desert-parchment transition-colors hover:bg-dune-shadow hover:text-eclipse-gold"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="mt-auto border-t border-hairline-gold pt-5">
+                <p className="text-xs text-muted-sand">
+                  {EVENT_CONFIG.brand.organizer} — {EVENT_CONFIG.brand.festival}
+                </p>
+                <a
+                  href="#kategori"
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-3 flex w-full items-center justify-center rounded-[4px] bg-solar-amber px-4 py-3 text-sm font-semibold text-canyon-obsidian transition-colors hover:bg-eclipse-gold active:scale-[0.98]"
+                >
+                  Daftar Sekarang
+                </a>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
