@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, MessageCircle, X } from "lucide-react";
 import {
   buildWhatsAppUrl,
+  EVENT_CONFIG,
   type CompetitionCategory,
 } from "@/data/event";
 import { RegistrationActionStack } from "./RegistrationActionStack";
@@ -143,22 +144,28 @@ export function CategoryModal({ category, onClose }: CategoryModalProps) {
                 </div>
               </div>
 
-              {/* Understated Direct WhatsApp Row */}
-              <div className="flex flex-col gap-3 border-t border-hairline-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
+              {/* Understated Direct WhatsApp Row — 2 Contact Persons */}
+              <div className="flex flex-col gap-3 border-t border-hairline-subtle pt-5">
                 <p className="text-xs text-muted-sand sm:text-sm">
-                  Masih ada pertanyaan soal kategori {category.name}?
+                  Masih ada pertanyaan soal kategori {category.name}? Hubungi
+                  panitia via WhatsApp:
                 </p>
-                <a
-                  href={buildWhatsAppUrl(
-                    `Halo panitia D'MENSION DFU! Saya ingin bertanya mengenai kategori ${category.name}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-eclipse-gold transition-colors hover:text-desert-parchment"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Hubungi Panitia via WhatsApp</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+                  {EVENT_CONFIG.contact.persons.map((person) => (
+                    <a
+                      key={person.id}
+                      href={buildWhatsAppUrl(person.whatsappNumber)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-eclipse-gold transition-colors hover:text-desert-parchment"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>
+                        {person.label} ({person.whatsappDisplay})
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </motion.div>

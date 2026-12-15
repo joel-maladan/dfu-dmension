@@ -81,15 +81,30 @@ export function Footer() {
               dan karya visual bagi generasi dancer muda.
             </p>
 
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-eclipse-gold transition-colors hover:text-desert-parchment"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>Contact Person Panitia</span>
-            </a>
+            <div className="mt-6">
+              <p className="text-xs font-medium tracking-wider text-muted-sand uppercase">
+                Contact Person Panitia
+              </p>
+              <div className="mt-2.5 flex flex-col gap-2">
+                {EVENT_CONFIG.contact.persons.map((person) => (
+                  <a
+                    key={person.id}
+                    href={buildWhatsAppUrl(person.whatsappNumber)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-eclipse-gold transition-colors hover:text-desert-parchment"
+                  >
+                    <MessageCircle
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {person.label} ({person.whatsappDisplay})
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Projects Column */}

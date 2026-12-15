@@ -58,9 +58,9 @@ export const metadata: Metadata = {
     locale: "id_ID",
     images: [
       {
-        url: "/images/hero-desktop.jpg",
-        width: 1280,
-        height: 720,
+        url: "/images/hero-desktop.webp",
+        width: 1920,
+        height: 1080,
         alt: "D'MENSION — Bring The Heat, Own The Beat | Dance From Udinus",
       },
     ],
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     title: "D'MENSION — Bring The Heat, Own The Beat",
     description:
       "Kompetisi K-Pop & Modern Dance persembahan Dance From Udinus (DFU) — Dinus Fest UDINUS.",
-    images: ["/images/hero-desktop.jpg"],
+    images: ["/images/hero-desktop.webp"],
   },
 };
 
