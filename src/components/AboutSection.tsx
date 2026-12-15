@@ -4,7 +4,6 @@ import { EVENT_CONFIG } from "@/data/event";
 export function AboutSection() {
   const portraitLeft = EVENT_CONFIG.recap.photos[3]; // Formasi pembuka tim Group
   const portraitRight = EVENT_CONFIG.recap.photos[5]; // Koreografi kompak kru dance
-  const tiltedOverlayPhoto = EVENT_CONFIG.recap.photos[0]; // Aksi panggung utama D'MENSION
 
   return (
     <section
@@ -24,33 +23,22 @@ export function AboutSection() {
           </p>
         </div>
 
-        {/* Monumental Sculptural Serif Title with Tilted Floating Stage Frame */}
+        {/* Monumental Sculptural Serif Title */}
         <div className="relative my-14 sm:my-20 flex flex-col items-center justify-center">
           <div className="relative inline-flex items-center justify-center select-none">
             <h2 className="font-display text-center text-[clamp(3.1rem,11.5vw,9.25rem)] font-medium leading-[0.88] tracking-[0.04em] text-desert-parchment">
               D&rsquo;MENSION
             </h2>
-
-            {/* Slightly tilted floating editorial vignette overlapping center-left of letterforms */}
-            <div className="pointer-events-none hidden sm:block absolute left-[29%] top-[44%] -translate-y-1/2 -rotate-6 w-[clamp(6rem,11.5vw,9rem)] aspect-[3/4] overflow-hidden rounded-[2px] shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
-              <Image
-                src={tiltedOverlayPhoto.src}
-                alt={tiltedOverlayPhoto.alt}
-                fill
-                sizes="160px"
-                className="object-cover"
-              />
-            </div>
           </div>
 
-          <p className="mt-10 font-editorial text-2xl italic tracking-wide text-eclipse-gold sm:mt-14 sm:text-3xl">
+          <p className="mt-6 font-editorial text-2xl italic tracking-wide text-eclipse-gold sm:mt-8 sm:text-3xl">
             K-Pop &amp; Modern
           </p>
 
           {/* Chronicle-inspired Horizontal Micro Fact Strip */}
           <div className="mt-8 w-full max-w-2xl">
             <div className="grid grid-cols-3 gap-4 text-center">
-              {EVENT_CONFIG.highlights.slice(1, 4).map((item) => (
+              {EVENT_CONFIG.highlights.slice(0, 3).map((item) => (
                 <div key={item.label} className="px-1">
                   <p className="text-[11px] sm:text-xs text-muted-sand">
                     {item.label}
@@ -113,8 +101,8 @@ export function AboutSection() {
                   />
                 </div>
                 <p className="mt-5 max-w-[28ch] text-xs leading-relaxed text-muted-sand">
-                  Terbuka bagi penari pelajar, mahasiswa, dan umum untuk
-                  menguasai panggung {EVENT_CONFIG.brand.festival} di{" "}
+                  Terbuka bagi siswa-siswi SMA/SMK/MA dan masyarakat umum untuk
+                  menguasai panggung {EVENT_CONFIG.brand.festival} di GOR USSC,{" "}
                   {EVENT_CONFIG.brand.university}.
                 </p>
               </div>
