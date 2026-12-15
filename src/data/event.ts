@@ -21,8 +21,10 @@ export interface CompetitionCategory {
   summary: string;
   description: string;
   memberCount: string;
+  extraMemberNote: string | null;
   duration: string;
   registrationFee: string;
+  feeNote: string;
   prizePool: string;
   styles: string[];
   requirements: string[];
@@ -74,6 +76,7 @@ export interface ContactPerson {
 export const EVENT_CONFIG = {
   brand: {
     eventName: "D'MENSION",
+    theme: "Sahara: Dune Awakening",
     tagline: "Bring The Heat, Own The Beat",
     subtitle: "K-Pop & Modern Dance Competition",
     organizer: "Dance From Udinus",
@@ -82,11 +85,11 @@ export const EVENT_CONFIG = {
     university: "Universitas Dian Nuswantoro",
     copyrightYear: "2027",
     heroDescription:
-      "merupakan kompetisi dance K-Pop Modern yang diselenggarakan oleh DANCE FROM UDINUS (DFU) guna memeriahkan rangkaian acara Dinus Fest 2027, oleh Universitas Dian Nuswantoro.",
+      "merupakan kompetisi K-Pop Dance Cover & Modern Dance yang diselenggarakan oleh DANCE FROM UDINUS (DFU) dalam rangkaian acara Dinus Fest 2027, Universitas Dian Nuswantoro.",
     aboutTitle: "Panggung K-Pop & Modern Dance di Jantung Dinus Fest 2027",
     aboutParagraphs: [
-      "D'MENSION merupakan kompetisi tahunan dari UKM Dance From Udinus (DFU) yang mempertemukan dancer berbakat dari berbagai kota dalam dua kategori utama: Group dan Solo.",
-      "Mengusung atmosfer gurun yang membara — Bring The Heat, Own The Beat — tahun ini D'MENSION kembali menghadirkan ruang ekspresi bagi penari K-Pop Dance Cover maupun Modern Dance untuk menguasai panggung dan merebut gelar juara.",
+      "D'MENSION merupakan kompetisi tahunan dari UKM Dance From Udinus (DFU) yang terbuka bagi siswa-siswi SMA/SMK/MA dan masyarakat umum dalam dua kategori: Group Cover dan Solo Cover.",
+      "Mengusung tema Sahara: Dune Awakening dengan tagline Bring The Heat, Own The Beat, kompetisi ini memadukan lanskap gurun yang membara dengan atmosfer futuristik penuh tantangan — menghadirkan arena bagi peserta untuk menguasai panggung GOR USSC pada 24 Januari 2027.",
     ],
   },
 
@@ -100,26 +103,52 @@ export const EVENT_CONFIG = {
 
   highlights: [
     {
-      label: "Tanggal Pelaksanaan",
-      value: "Segera Diumumkan",
-      detail: "Rangkaian Dinus Fest UDINUS",
+      label: "Tanggal Lomba",
+      value: "24 Januari 2027",
+      detail: "Minggu, 10.00 WIB – selesai (TM: 17 Jan 2027)",
     },
     {
       label: "Lokasi Acara",
-      value: "UDINUS Semarang",
-      detail: "Aula / Gedung Universitas Dian Nuswantoro",
+      value: "GOR USSC",
+      detail: "Udinus Satria Sport Center, Semarang",
     },
     {
       label: "Kategori Lomba",
       value: "Group & Solo",
-      detail: "Terbuka untuk K-Pop & Modern Dance",
+      detail: "K-Pop Dance Cover & Modern Dance",
     },
     {
-      label: "Total Hadiah",
-      value: "Jutaan Rupiah",
-      detail: "Uang Pembinaan, Piala & Sertifikat",
+      label: "Technical Meeting",
+      value: "17 Januari 2027",
+      detail: "16.00 WIB – selesai via Google Meet (kondisional)",
     },
   ] satisfies EventHighlight[],
+
+  schedule: {
+    technicalMeeting: {
+      label: "Technical Meeting",
+      date: "Minggu, 17 Januari 2027",
+      time: "16.00 WIB – selesai",
+      venue: "Via Google Meet (kondisional)",
+    },
+    competitionDay: {
+      label: "Hari Perlombaan",
+      date: "Minggu, 24 Januari 2027",
+      time: "10.00 WIB – selesai",
+      venue: "GOR USSC (Udinus Satria Sport Center)",
+    },
+  },
+
+  payment: {
+    bankName: "Bank Jateng",
+    accountName: "Kemahasiswaan UDINUS",
+    accountNumber: "3-099-07026-8",
+    validationCode: "23",
+    extraMemberFee: "Rp 15.000 / orang",
+    note: 'Transfer ke rekening Bank Jateng Kemahasiswaan UDINUS (3-099-07026-8) dengan menambahkan angka 23 di akhir nominal sebagai kode validasi acara "D\'MENSION – DFU: Move and Show Competition". Simpan bukti transaksi dan unggah ke Google Drive yang disediakan.',
+    refundPolicy:
+      "Pembatalan sebelum Technical Meeting mendapat refund 50%; pembatalan setelah Technical Meeting tidak mendapat refund.",
+  },
 
   /**
    * Tautan pendaftaran utama (dipakai di section Pendaftaran & Ketentuan).
@@ -129,7 +158,8 @@ export const EVENT_CONFIG = {
     dinusFestUrl: "https://festival.dinus.ac.id/",
     gformUrl:
       "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
-    juklakUrl: "https://drive.google.com/file/d/ganti-dengan-link-juklak-juknis",
+    juklakUrl:
+      "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
   } satisfies RegistrationLinks,
 
   /**
@@ -154,7 +184,7 @@ export const EVENT_CONFIG = {
       stepNumber: "03",
       linkKey: "juklakUrl",
       title: "Penjelasan lebih lanjut!",
-      subtitle: "juklak & juknis acara",
+      subtitle: "ketentuan resmi, tata tertib & metode pembayaran",
       variant: "outline",
     },
   ] satisfies RegistrationStepCta[],
@@ -168,55 +198,63 @@ export const EVENT_CONFIG = {
     {
       id: "group",
       name: "Group",
-      divisionLabel: "K-Pop & Modern Dance",
+      divisionLabel: "K-Pop Dance Cover & Modern Dance",
       summary:
-        "Kompetisi tim untuk kru K-Pop Dance Cover maupun Modern Dance yang mengutamakan sinkronisasi, formasi, dan kekuatan panggung.",
+        "Kompetisi tim (3–10 orang) untuk K-Pop Dance Cover maupun Modern Dance, terbuka bagi siswa-siswi SMA/SMK/MA dan masyarakat umum.",
       description:
-        "Kategori Group terbuka bagi tim K-Pop Dance Cover maupun Modern Dance dari pelajar, mahasiswa, hingga umum. Penilaian mencakup sinkronisasi gerakan, penguasaan panggung, kreativitas formasi, musikalitas, serta kostum.",
+        "Kategori Group Cover terbuka bagi siswa-siswi SMA/SMK/MA dan masyarakat umum (boleh campuran laki-laki & perempuan serta cross gender dance). Penilaian mencakup Performance (Idolling, Power, Detail-Teknik, Kekompakan), Preparation (Make-Up & Costume), dan Creativity (Concept-Visual, Element of Surprise, Creativity of Modern Choreography).",
       memberCount: "3 – 10 orang / tim",
-      duration: "Maksimal 5 menit",
-      registrationFee: "Rp 150.000 / tim",
-      prizePool: "Uang Pembinaan + Piala + E-Sertifikat",
+      extraMemberNote: "Tambahan member (>10 orang): +Rp 15.000 / orang",
+      duration: "3 – 7 menit",
+      registrationFee: "Rp 150.023 / tim",
+      feeNote: "Termasuk kode validasi [23]",
+      prizePool: "Juara 1, 2, 3, Judge's Favorite & Best Costume",
       styles: ["K-Pop Dance Cover", "Modern Dance", "Street & Choreography"],
       requirements: [
-        "Wajib melakukan registrasi awal di website resmi Dinus Fest sebelum mengisi Google Form.",
-        "Satu tim terdiri dari 3 hingga 10 personel aktif.",
-        "Durasi penampilan maksimal 5 menit (sudah termasuk intro & outro).",
-        "Audio/musik dikumpulkan dalam format MP3 sesuai jadwal Technical Meeting.",
-        "Detail teknis kostum, properti, dan kriteria juri mengikuti dokumen Juklak & Juknis.",
+        "Terbuka bagi siswa-siswi SMA/SMK/MA dan masyarakat umum yang telah mendaftar di website Dinus Fest (festival.dinus.ac.id) serta melunasi biaya administrasi.",
+        "Minimal 3 orang dan maksimal 10 orang per grup (boleh campuran laki-laki & perempuan serta cross gender dance). Penambahan member dikenakan biaya Rp 15.000 / orang.",
+        "Durasi penampilan 3 – 7 menit. Dianjurkan menambah dance break bergaya modern dance; penggabungan lagu K-Pop hanya diperbolehkan dari artist yang sama.",
+        "Kostum wajib sopan sesuai lingkungan kampus UDINUS (tidak terlalu terbuka seperti hotpants mendekati selangkangan / atasan terlalu terbuka, dan tanpa unsur SARA).",
+        "Dilarang menggunakan Element of Surprise (EoS) yang berbahaya, senjata tajam, atau mengotori panggung (cairan, api, confetti). Pelanggaran dikenakan pengurangan 5 poin/pelanggaran.",
+        "Pembatalan sebelum Technical Meeting (Minggu, 17 Jan 2027) mendapat refund 50%; setelah Technical Meeting tidak ada refund.",
       ],
       links: {
         dinusFestUrl: "https://festival.dinus.ac.id/",
         gformUrl:
           "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
-        juklakUrl: "https://drive.google.com/file/d/ganti-dengan-link-juklak-juknis",
+        juklakUrl:
+          "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
       },
     },
     {
       id: "solo",
       name: "Solo",
-      divisionLabel: "K-Pop & Modern Dance",
+      divisionLabel: "K-Pop Dance Cover & Modern Dance",
       summary:
-        "Panggung individu bagi penari K-Pop maupun Modern Dance untuk menampilkan teknik, ekspresi, dan karisma personal secara penuh.",
+        "Panggung individu untuk K-Pop Dance Cover maupun Modern Dance, terbuka bagi siswa-siswi SMA/SMK/MA dan masyarakat umum.",
       description:
-        "Kategori Solo dirancang untuk penari individu yang ingin menunjukkan kualitas eksekusi gerak, interpretasi musik, ekspresi panggung, serta orisinalitas performa di hadapan juri dan penonton D'MENSION.",
+        "Kategori Solo Cover terbuka bagi siswa-siswi SMA/SMK/MA dan masyarakat umum (diperbolehkan cross gender dance). Penilaian mencakup Performance (Idolling, Power, Detail-Teknik), Preparation (Make-Up & Costume), serta Creativity (Concept-Visual, Element of Surprise, Creativity of Modern Choreography).",
       memberCount: "1 orang (Individu)",
-      duration: "Maksimal 3 menit",
-      registrationFee: "Rp 75.000 / peserta",
-      prizePool: "Uang Pembinaan + Piala + E-Sertifikat",
+      extraMemberNote: null,
+      duration: "3 – 5 menit",
+      registrationFee: "Rp 80.023 / peserta",
+      feeNote: "Termasuk kode validasi [23]",
+      prizePool: "Juara 1, 2, 3, Judge's Favorite & Best Costume",
       styles: ["K-Pop Dance Cover", "Modern Dance", "Freestyle & Contemporary"],
       requirements: [
-        "Wajib melakukan registrasi awal di website resmi Dinus Fest sebelum mengisi Google Form.",
-        "Peserta tampil secara individu tanpa penari latar tambahan.",
-        "Durasi penampilan maksimal 3 menit (sudah termasuk intro & outro).",
-        "Audio/musik dikumpulkan dalam format MP3 sesuai jadwal Technical Meeting.",
-        "Ketentuan lengkap penilaian dan tata tertib mengacu pada Juklak & Juknis resmi.",
+        "Terbuka bagi siswa-siswi SMA/SMK/MA dan masyarakat umum yang telah mendaftar di website Dinus Fest (festival.dinus.ac.id) serta melunasi biaya administrasi.",
+        "Berjumlah 1 orang peserta dan diperbolehkan melakukan cross gender dance.",
+        "Durasi penampilan 3 – 5 menit. Dianjurkan menambah dance break bergaya modern dance; penggabungan lagu K-Pop hanya diperbolehkan dari artist yang sama.",
+        "Kostum wajib sopan sesuai lingkungan kampus UDINUS (tidak terlalu terbuka seperti hotpants mendekati selangkangan / atasan terlalu terbuka, dan tanpa unsur SARA).",
+        "Dilarang menggunakan Element of Surprise (EoS) yang berbahaya, senjata tajam, atau mengotori panggung (cairan, api, confetti). Pelanggaran dikenakan pengurangan 5 poin/pelanggaran.",
+        "Pembatalan sebelum Technical Meeting (Minggu, 17 Jan 2027) mendapat refund 50%; setelah Technical Meeting tidak ada refund.",
       ],
       links: {
         dinusFestUrl: "https://festival.dinus.ac.id/",
         gformUrl:
           "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
-        juklakUrl: "https://drive.google.com/file/d/ganti-dengan-link-juklak-juknis",
+        juklakUrl:
+          "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
       },
     },
   ] satisfies CompetitionCategory[],
@@ -224,31 +262,24 @@ export const EVENT_CONFIG = {
   timeline: [
     {
       step: "01",
-      title: "Pendaftaran Dibuka",
-      date: "Batch 1 & Batch 2",
+      title: "Pendaftaran & Pembayaran",
+      date: "Website Dinus Fest & GForm",
       description:
-        "Peserta mendaftar terlebih dahulu di website Dinus Fest, lalu melengkapi data tim/solo melalui Google Form.",
+        "Daftar sesuai kategori di festival.dinus.ac.id, transfer biaya pendaftaran (Group Rp 150.023 / Solo Rp 80.023) ke Bank Jateng Kemahasiswaan UDINUS, lalu lengkapi GForm.",
     },
     {
       step: "02",
-      title: "Penutupan Pendaftaran",
-      date: "H-7 Sebelum Acara",
+      title: "Technical Meeting",
+      date: "Minggu, 17 Januari 2027",
       description:
-        "Batas akhir konfirmasi pembayaran, pengumpulan berkas peserta, dan verifikasi kuota kategori.",
+        "Pukul 16.00 WIB – selesai via Google Meet (kondisional). Pemaparan teknis lomba, alur panggung, dan info terbaru di grup peserta.",
     },
     {
       step: "03",
-      title: "Technical Meeting",
-      date: "H-3 Sebelum Acara",
-      description:
-        "Pengundian nomor urut tampil, pengumpulan file musik final (MP3), dan pemaparan alur panggung.",
-    },
-    {
-      step: "04",
       title: "Competition Day",
-      date: "Dinus Fest UDINUS",
+      date: "Minggu, 24 Januari 2027",
       description:
-        "Registrasi ulang venue, penampilan kategori Solo & Group, penjurian, serta pengumuman pemenang.",
+        "Pukul 10.00 WIB – selesai di GOR USSC (Udinus Satria Sport Center). Penampilan kategori Solo & Group Cover, penjurian, serta pengumuman pemenang.",
     },
   ] satisfies TimelineMilestone[],
 
@@ -309,15 +340,15 @@ export const EVENT_CONFIG = {
     persons: [
       {
         id: "cp-1",
-        label: "Contact Person 1",
+        label: "Rifa",
         whatsappNumber: "6287780646505",
-        whatsappDisplay: "+62 877-8064-6505",
+        whatsappDisplay: "087780646505",
       },
       {
         id: "cp-2",
-        label: "Contact Person 2",
+        label: "Amanda",
         whatsappNumber: "6281229502433",
-        whatsappDisplay: "+62 812-2950-2433",
+        whatsappDisplay: "081229502433",
       },
     ] satisfies ContactPerson[],
   },
@@ -344,8 +375,8 @@ export const EVENT_CONFIG = {
       {
         platform: "tiktok",
         label: "TikTok",
-        handle: "@dfuofficial",
-        url: "https://www.tiktok.com/@dfuofficial",
+        handle: "@dfuofficial_",
+        url: "https://www.tiktok.com/@dfuofficial_",
       },
     ] satisfies SocialLink[],
   },

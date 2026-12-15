@@ -92,6 +92,11 @@ export function CategoryModal({ category, onClose }: CategoryModalProps) {
                   <dd className="mt-1 text-sm font-semibold text-desert-parchment">
                     {category.memberCount}
                   </dd>
+                  {category.extraMemberNote && (
+                    <dd className="mt-1 text-xs text-muted-sand">
+                      {category.extraMemberNote}
+                    </dd>
+                  )}
                 </div>
                 <div>
                   <dt className="text-xs text-muted-sand">Durasi Tampil</dt>
@@ -101,17 +106,72 @@ export function CategoryModal({ category, onClose }: CategoryModalProps) {
                 </div>
                 <div>
                   <dt className="text-xs text-muted-sand">Biaya Pendaftaran</dt>
-                  <dd className="mt-1 text-sm font-semibold text-desert-parchment">
+                  <dd className="mt-1 text-sm font-semibold text-eclipse-gold">
                     {category.registrationFee}
+                  </dd>
+                  <dd className="mt-1 text-xs text-muted-sand">
+                    {category.feeNote}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-muted-sand">Hadiah</dt>
+                  <dt className="text-xs text-muted-sand">Kategori Juara</dt>
                   <dd className="mt-1 text-sm font-semibold text-desert-parchment">
                     {category.prizePool}
                   </dd>
                 </div>
               </dl>
+
+              {/* Schedule & Official Payment Info */}
+              <div className="grid grid-cols-1 gap-4 rounded-[4px] border border-hairline-subtle bg-canyon-obsidian/45 p-5 sm:grid-cols-2">
+                <div>
+                  <h4 className="font-display text-xs font-semibold tracking-wider text-eclipse-gold uppercase">
+                    Jadwal Pelaksanaan
+                  </h4>
+                  <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-muted-sand">
+                    <li>
+                      <span className="font-semibold text-desert-parchment">
+                        {EVENT_CONFIG.schedule.technicalMeeting.label}:
+                      </span>{" "}
+                      {EVENT_CONFIG.schedule.technicalMeeting.date},{" "}
+                      {EVENT_CONFIG.schedule.technicalMeeting.time} (
+                      {EVENT_CONFIG.schedule.technicalMeeting.venue})
+                    </li>
+                    <li>
+                      <span className="font-semibold text-desert-parchment">
+                        {EVENT_CONFIG.schedule.competitionDay.label}:
+                      </span>{" "}
+                      {EVENT_CONFIG.schedule.competitionDay.date},{" "}
+                      {EVENT_CONFIG.schedule.competitionDay.time} di{" "}
+                      {EVENT_CONFIG.schedule.competitionDay.venue}
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="font-display text-xs font-semibold tracking-wider text-eclipse-gold uppercase">
+                    Metode Pembayaran
+                  </h4>
+                  <p className="mt-2.5 text-xs leading-relaxed text-muted-sand">
+                    <span className="font-semibold text-desert-parchment">
+                      {EVENT_CONFIG.payment.bankName} a.n.{" "}
+                      {EVENT_CONFIG.payment.accountName}
+                    </span>
+                    <br />
+                    No. Rek:{" "}
+                    <span className="font-semibold tabular-nums text-desert-parchment">
+                      {EVENT_CONFIG.payment.accountNumber}
+                    </span>
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-sand">
+                    Tambahkan kode validasi{" "}
+                    <span className="font-semibold text-eclipse-gold">
+                      {EVENT_CONFIG.payment.validationCode}
+                    </span>{" "}
+                    di akhir nominal ({category.registrationFee}). Simpan bukti
+                    transaksi dan unggah ke Google Drive panitia.
+                  </p>
+                </div>
+              </div>
 
               {/* Requirements List */}
               <div>
