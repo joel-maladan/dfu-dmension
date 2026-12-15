@@ -27,6 +27,7 @@ export function HeroSection() {
           alt="D'MENSION — Bring The Heat, Own The Beat — K-Pop & Modern Dance Competition oleh Dance From Udinus"
           fill
           priority
+          unoptimized
           sizes="100vw"
           className="hidden md:block object-cover object-top"
         />
@@ -35,6 +36,7 @@ export function HeroSection() {
           alt="D'MENSION — Bring The Heat, Own The Beat — K-Pop & Modern Dance Competition oleh Dance From Udinus"
           fill
           priority
+          unoptimized
           sizes="100vw"
           className="block md:hidden object-contain object-top"
         />

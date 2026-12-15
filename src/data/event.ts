@@ -57,6 +57,13 @@ export interface SocialLink {
   url: string;
 }
 
+export interface ContactPerson {
+  id: string;
+  label: string;
+  whatsappNumber: string;
+  whatsappDisplay: string;
+}
+
 /**
  * ============================================================================
  * KONFIGURASI TERPUSAT D'MENSION — DANCE FROM UDINUS (DFU)
@@ -75,16 +82,16 @@ export const EVENT_CONFIG = {
     university: "Universitas Dian Nuswantoro",
     copyrightYear: "2027",
     heroDescription:
-      "Kompetisi K-Pop & Modern Dance persembahan Dance From Udinus (DFU) dalam rangkaian Dinus Fest 2027, Universitas Dian Nuswantoro. Tunjukkan karakter, koreografi, dan energi panggung terbaikmu.",
+      "merupakan kompetisi dance K-Pop Modern yang diselenggarakan oleh DANCE FROM UDINUS (DFU) guna memeriahkan rangkaian acara Dinus Fest 2027, oleh Universitas Dian Nuswantoro.",
     aboutTitle: "Panggung K-Pop & Modern Dance di Jantung Dinus Fest 2027",
     aboutParagraphs: [
-      "D'MENSION merupakan kompetisi tahunan dari UKM Dance From Udinus (DFU) yang mempertemukan dancer berbakat dari berbagai kota dalam dua divisi utama: Group dan Solo.",
+      "D'MENSION merupakan kompetisi tahunan dari UKM Dance From Udinus (DFU) yang mempertemukan dancer berbakat dari berbagai kota dalam dua kategori utama: Group dan Solo.",
       "Mengusung atmosfer gurun yang membara — Bring The Heat, Own The Beat — tahun ini D'MENSION kembali menghadirkan ruang ekspresi bagi penari K-Pop Dance Cover maupun Modern Dance untuk menguasai panggung dan merebut gelar juara.",
     ],
   },
 
   assets: {
-    heroDesktop: "/images/hero-desktop.jpg",
+    heroDesktop: "/images/hero-desktop.webp",
     heroMobile: "/images/hero-mobile.jpg",
     dfuMark: "/images/logos/dfu-mark.png",
     dfuFull: "/images/logos/dfu-full.png",
@@ -103,7 +110,7 @@ export const EVENT_CONFIG = {
       detail: "Aula / Gedung Universitas Dian Nuswantoro",
     },
     {
-      label: "Divisi Kompetisi",
+      label: "Kategori Lomba",
       value: "Group & Solo",
       detail: "Terbuka untuk K-Pop & Modern Dance",
     },
@@ -120,7 +127,8 @@ export const EVENT_CONFIG = {
    */
   defaultLinks: {
     dinusFestUrl: "https://festival.dinus.ac.id/",
-    gformUrl: "https://forms.gle/ganti-dengan-link-gform-dmension",
+    gformUrl:
+      "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
     juklakUrl: "https://drive.google.com/file/d/ganti-dengan-link-juklak-juknis",
   } satisfies RegistrationLinks,
 
@@ -164,7 +172,7 @@ export const EVENT_CONFIG = {
       summary:
         "Kompetisi tim untuk kru K-Pop Dance Cover maupun Modern Dance yang mengutamakan sinkronisasi, formasi, dan kekuatan panggung.",
       description:
-        "Divisi Group terbuka bagi tim K-Pop Dance Cover maupun Modern Dance dari pelajar, mahasiswa, hingga umum. Penilaian mencakup sinkronisasi gerakan, penguasaan panggung, kreativitas formasi, musikalitas, serta kostum.",
+        "Kategori Group terbuka bagi tim K-Pop Dance Cover maupun Modern Dance dari pelajar, mahasiswa, hingga umum. Penilaian mencakup sinkronisasi gerakan, penguasaan panggung, kreativitas formasi, musikalitas, serta kostum.",
       memberCount: "3 – 10 orang / tim",
       duration: "Maksimal 5 menit",
       registrationFee: "Rp 150.000 / tim",
@@ -179,7 +187,8 @@ export const EVENT_CONFIG = {
       ],
       links: {
         dinusFestUrl: "https://festival.dinus.ac.id/",
-        gformUrl: "https://forms.gle/ganti-dengan-link-gform-group",
+        gformUrl:
+          "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
         juklakUrl: "https://drive.google.com/file/d/ganti-dengan-link-juklak-juknis",
       },
     },
@@ -190,7 +199,7 @@ export const EVENT_CONFIG = {
       summary:
         "Panggung individu bagi penari K-Pop maupun Modern Dance untuk menampilkan teknik, ekspresi, dan karisma personal secara penuh.",
       description:
-        "Divisi Solo dirancang untuk penari individu yang ingin menunjukkan kualitas eksekusi gerak, interpretasi musik, ekspresi panggung, serta orisinalitas performa di hadapan juri dan penonton D'MENSION.",
+        "Kategori Solo dirancang untuk penari individu yang ingin menunjukkan kualitas eksekusi gerak, interpretasi musik, ekspresi panggung, serta orisinalitas performa di hadapan juri dan penonton D'MENSION.",
       memberCount: "1 orang (Individu)",
       duration: "Maksimal 3 menit",
       registrationFee: "Rp 75.000 / peserta",
@@ -205,7 +214,8 @@ export const EVENT_CONFIG = {
       ],
       links: {
         dinusFestUrl: "https://festival.dinus.ac.id/",
-        gformUrl: "https://forms.gle/ganti-dengan-link-gform-solo",
+        gformUrl:
+          "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
         juklakUrl: "https://drive.google.com/file/d/ganti-dengan-link-juklak-juknis",
       },
     },
@@ -250,29 +260,43 @@ export const EVENT_CONFIG = {
       {
         id: "recap-1",
         src: "/images/recap/recap-1.jpg",
-        alt: "Suasana penjurian dan panggung utama D'MENSION",
-        caption: "Sesi penjurian ketat bersama juri profesional di panggung D'MENSION.",
+        alt: "Penampilan energik tim Group di panggung utama D'MENSION",
+        caption: "Aksi panggung penuh tenaga dari tim peserta di depan backdrop utama D'MENSION.",
         year: "D'MENSION Recap",
       },
       {
         id: "recap-2",
         src: "/images/recap/recap-2.jpg",
         alt: "Antusiasme peserta dan penonton di arena kompetisi",
-        caption: "Energi penuh dari penonton dan pendukung tim di venue Dinus Fest.",
+        caption: "Energi penuh dan sorak semangat penonton serta pendukung tim di venue Dinus Fest.",
         year: "D'MENSION Recap",
       },
       {
-        id: "recap-3",
-        src: "/images/recap/recap-3.jpg",
-        alt: "Penampilan kategori Solo & Duo K-Pop Dance Cover",
-        caption: "Eksekusi koreografi tajam pada penampilan panggung K-Pop & Modern.",
+        id: "recap-5",
+        src: "/images/recap/recap-5.jpeg",
+        alt: "Momen kebersamaan peserta, MC, dan panitia D'MENSION",
+        caption: "Kebersamaan peserta bersama MC dan panitia Dance From Udinus di atas panggung.",
         year: "D'MENSION Recap",
       },
       {
-        id: "recap-4",
-        src: "/images/recap/recap-4.jpg",
-        alt: "Aksi formasi kategori Group Dance Competition",
-        caption: "Sinkronisasi dan karisma tim Group yang memukau seisi ruangan.",
+        id: "recap-6",
+        src: "/images/recap/recap-6.jpeg",
+        alt: "Formasi pembuka kru peserta D'MENSION",
+        caption: "Detik-detik penuh fokus saat formasi pembuka tim kategori Group di panggung D'MENSION.",
+        year: "D'MENSION Recap",
+      },
+      {
+        id: "recap-7",
+        src: "/images/recap/recap-7.jpeg",
+        alt: "Kemeriahan sesi Random Play Dance di UDINUS Satria Sport Center",
+        caption: "Keseruan sesi Random Play Dance yang diikuti seluruh peserta dan penonton.",
+        year: "D'MENSION Recap",
+      },
+      {
+        id: "recap-8",
+        src: "/images/recap/recap-8.jpeg",
+        alt: "Koreografi kompak kru dance berkostum putih di D'MENSION",
+        caption: "Koreografi sinkron dan ekspresif di arena UDINUS Satria Sport Center.",
         year: "D'MENSION Recap",
       },
     ] satisfies RecapPhoto[],
@@ -280,10 +304,22 @@ export const EVENT_CONFIG = {
 
   contact: {
     name: "Panitia D'MENSION (DFU)",
-    whatsappNumber: "6281234567890", // Format internasional tanpa tanda +
-    whatsappDisplay: "+62 812-3456-7890",
     defaultMessage:
       "Halo panitia D'MENSION DFU! Saya ingin bertanya mengenai pendaftaran lomba dance.",
+    persons: [
+      {
+        id: "cp-1",
+        label: "Contact Person 1",
+        whatsappNumber: "6287780646505",
+        whatsappDisplay: "+62 877-8064-6505",
+      },
+      {
+        id: "cp-2",
+        label: "Contact Person 2",
+        whatsappNumber: "6281229502433",
+        whatsappDisplay: "+62 812-2950-2433",
+      },
+    ] satisfies ContactPerson[],
   },
 
   footer: {
@@ -296,8 +332,8 @@ export const EVENT_CONFIG = {
       {
         platform: "youtube",
         label: "YouTube",
-        handle: "@dancefromudinusofficial4633",
-        url: "https://www.youtube.com/@dancefromudinusofficial4633",
+        handle: "DanceFromUdinus",
+        url: "https://www.youtube.com/@dancefromudinusofficial",
       },
       {
         platform: "instagram",
@@ -315,9 +351,13 @@ export const EVENT_CONFIG = {
   },
 } as const;
 
-export function buildWhatsAppUrl(customMessage?: string): string {
-  const message = encodeURIComponent(
-    customMessage ?? EVENT_CONFIG.contact.defaultMessage
-  );
-  return `https://wa.me/${EVENT_CONFIG.contact.whatsappNumber}?text=${message}`;
+export function buildWhatsAppUrl(
+  whatsappNumber: string = EVENT_CONFIG.contact.persons[0].whatsappNumber,
+  customMessage?: string
+): string {
+  if (!customMessage) {
+    return `https://wa.me/${whatsappNumber}`;
+  }
+  const message = encodeURIComponent(customMessage);
+  return `https://wa.me/${whatsappNumber}?text=${message}`;
 }

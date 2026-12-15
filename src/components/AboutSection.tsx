@@ -2,9 +2,9 @@ import Image from "next/image";
 import { EVENT_CONFIG } from "@/data/event";
 
 export function AboutSection() {
-  const portraitLeft = EVENT_CONFIG.recap.photos[2]; // Solo spotlight dancer
-  const portraitRight = EVENT_CONFIG.recap.photos[3]; // Group formation
-  const tiltedOverlayPhoto = EVENT_CONFIG.recap.photos[0]; // Judges / stage frame
+  const portraitLeft = EVENT_CONFIG.recap.photos[3]; // Formasi pembuka tim Group
+  const portraitRight = EVENT_CONFIG.recap.photos[5]; // Koreografi kompak kru dance
+  const tiltedOverlayPhoto = EVENT_CONFIG.recap.photos[0]; // Aksi panggung utama D'MENSION
 
   return (
     <section
@@ -163,7 +163,7 @@ export function AboutSection() {
               href="#kategori"
               className="inline-flex items-center gap-3 self-start text-xs font-medium tracking-wider text-eclipse-gold transition-colors hover:text-desert-parchment sm:self-auto"
             >
-              <span>jelajahi divisi kompetisi</span>
+              <span>jelajahi kategori lomba</span>
               <span
                 aria-hidden="true"
                 className="inline-block h-px w-8 bg-eclipse-gold"

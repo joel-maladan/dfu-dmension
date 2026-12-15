@@ -177,7 +177,7 @@ export function RecapSection() {
           {filmstripPhotos.map((photo, idx) => {
             const realIndex = idx % photos.length;
             // Subtle exhibition cadence: alternating slight height/offset feel without messy alignment
-            const isFeaturedFrame = realIndex === 0 || realIndex === 2;
+            const isFeaturedFrame = realIndex % 2 === 0;
             return (
               <button
                 key={`${photo.id}-${idx}`}

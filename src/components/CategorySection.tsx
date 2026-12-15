@@ -30,8 +30,8 @@ export function CategorySection() {
 
   const diagonalPhotos = [
     EVENT_CONFIG.recap.photos[0],
-    EVENT_CONFIG.recap.photos[2],
-    EVENT_CONFIG.recap.photos[3],
+    EVENT_CONFIG.recap.photos[4],
+    EVENT_CONFIG.recap.photos[5],
   ];
 
   return (
@@ -45,9 +45,9 @@ export function CategorySection() {
           <div className="lg:col-span-6">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs text-muted-sand">competition divisions</p>
+                <p className="text-xs text-muted-sand">competition categories</p>
                 <h2 className="mt-2 font-editorial text-3xl font-normal leading-tight text-desert-parchment sm:text-4xl">
-                  Divisi lomba
+                  Kategori lomba
                   <br />
                   D&rsquo;MENSION
                 </h2>
