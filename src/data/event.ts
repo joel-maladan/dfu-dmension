@@ -105,7 +105,7 @@ export const EVENT_CONFIG = {
     {
       label: "Tanggal Lomba",
       value: "24 Januari 2027",
-      detail: "Minggu, 10.00 WIB – selesai (TM: 17 Jan 2027)",
+      detail: "Minggu, 10.00 WIB – selesai (TM: 20 Jan 2027)",
     },
     {
       label: "Lokasi Acara",
@@ -119,7 +119,7 @@ export const EVENT_CONFIG = {
     },
     {
       label: "Technical Meeting",
-      value: "17 Januari 2027",
+      value: "20 Januari 2027",
       detail: "16.00 WIB – selesai via Google Meet (kondisional)",
     },
   ] satisfies EventHighlight[],
@@ -127,7 +127,7 @@ export const EVENT_CONFIG = {
   schedule: {
     technicalMeeting: {
       label: "Technical Meeting",
-      date: "Minggu, 17 Januari 2027",
+      date: "Rabu, 20 Januari 2027",
       time: "16.00 WIB – selesai",
       venue: "Via Google Meet (kondisional)",
     },
@@ -159,7 +159,7 @@ export const EVENT_CONFIG = {
     gformUrl:
       "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
     juklakUrl:
-      "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
+      "https://drive.google.com/file/d/1aBZQDDTtH6z-ZFvRopcCqVlXXrVNPmvc/view?usp=drive_link",
   } satisfies RegistrationLinks,
 
   /**
@@ -184,7 +184,7 @@ export const EVENT_CONFIG = {
       stepNumber: "03",
       linkKey: "juklakUrl",
       title: "Penjelasan lebih lanjut!",
-      subtitle: "ketentuan resmi, tata tertib & metode pembayaran",
+      subtitle: "juklak & juknis acara",
       variant: "outline",
     },
   ] satisfies RegistrationStepCta[],
@@ -216,14 +216,14 @@ export const EVENT_CONFIG = {
         "Durasi penampilan 3 – 7 menit. Dianjurkan menambah dance break bergaya modern dance; penggabungan lagu K-Pop hanya diperbolehkan dari artist yang sama.",
         "Kostum wajib sopan sesuai lingkungan kampus UDINUS (tidak terlalu terbuka seperti hotpants mendekati selangkangan / atasan terlalu terbuka, dan tanpa unsur SARA).",
         "Dilarang menggunakan Element of Surprise (EoS) yang berbahaya, senjata tajam, atau mengotori panggung (cairan, api, confetti). Pelanggaran dikenakan pengurangan 5 poin/pelanggaran.",
-        "Pembatalan sebelum Technical Meeting (Minggu, 17 Jan 2027) mendapat refund 50%; setelah Technical Meeting tidak ada refund.",
+        "Pembatalan sebelum Technical Meeting (Rabu, 20 Jan 2027) mendapat refund 50%; setelah Technical Meeting tidak ada refund.",
       ],
       links: {
         dinusFestUrl: "https://festival.dinus.ac.id/",
         gformUrl:
           "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
         juklakUrl:
-          "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
+          "https://drive.google.com/file/d/1aBZQDDTtH6z-ZFvRopcCqVlXXrVNPmvc/view?usp=drive_link",
       },
     },
     {
@@ -247,14 +247,14 @@ export const EVENT_CONFIG = {
         "Durasi penampilan 3 – 5 menit. Dianjurkan menambah dance break bergaya modern dance; penggabungan lagu K-Pop hanya diperbolehkan dari artist yang sama.",
         "Kostum wajib sopan sesuai lingkungan kampus UDINUS (tidak terlalu terbuka seperti hotpants mendekati selangkangan / atasan terlalu terbuka, dan tanpa unsur SARA).",
         "Dilarang menggunakan Element of Surprise (EoS) yang berbahaya, senjata tajam, atau mengotori panggung (cairan, api, confetti). Pelanggaran dikenakan pengurangan 5 poin/pelanggaran.",
-        "Pembatalan sebelum Technical Meeting (Minggu, 17 Jan 2027) mendapat refund 50%; setelah Technical Meeting tidak ada refund.",
+        "Pembatalan sebelum Technical Meeting (Rabu, 20 Jan 2027) mendapat refund 50%; setelah Technical Meeting tidak ada refund.",
       ],
       links: {
         dinusFestUrl: "https://festival.dinus.ac.id/",
         gformUrl:
           "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
         juklakUrl:
-          "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
+          "https://drive.google.com/file/d/1aBZQDDTtH6z-ZFvRopcCqVlXXrVNPmvc/view?usp=drive_link",
       },
     },
   ] satisfies CompetitionCategory[],
@@ -270,7 +270,7 @@ export const EVENT_CONFIG = {
     {
       step: "02",
       title: "Technical Meeting",
-      date: "Minggu, 17 Januari 2027",
+      date: "Rabu, 20 Januari 2027",
       description:
         "Pukul 16.00 WIB – selesai via Google Meet (kondisional). Pemaparan teknis lomba, alur panggung, dan info terbaru di grup peserta.",
     },
