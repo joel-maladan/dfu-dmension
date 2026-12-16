@@ -159,7 +159,7 @@ export const EVENT_CONFIG = {
     gformUrl:
       "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
     juklakUrl:
-      "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
+      "https://drive.google.com/file/d/1aBZQDDTtH6z-ZFvRopcCqVlXXrVNPmvc/view?usp=drive_link",
   } satisfies RegistrationLinks,
 
   /**
@@ -184,7 +184,7 @@ export const EVENT_CONFIG = {
       stepNumber: "03",
       linkKey: "juklakUrl",
       title: "Penjelasan lebih lanjut!",
-      subtitle: "ketentuan resmi, tata tertib & metode pembayaran",
+      subtitle: "juklak & juknis acara",
       variant: "outline",
     },
   ] satisfies RegistrationStepCta[],
@@ -223,7 +223,7 @@ export const EVENT_CONFIG = {
         gformUrl:
           "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
         juklakUrl:
-          "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
+          "https://drive.google.com/file/d/1aBZQDDTtH6z-ZFvRopcCqVlXXrVNPmvc/view?usp=drive_link",
       },
     },
     {
@@ -254,7 +254,7 @@ export const EVENT_CONFIG = {
         gformUrl:
           "https://docs.google.com/forms/d/e/1FAIpQLSdpvYXAvNxeKyAviFNuIy05rxAP7GV3eyxtvzgFsGlxwleyRA/viewform",
         juklakUrl:
-          "https://festival.dinus.ac.id/2026/12/10/dmension-modern-dance-competition/",
+          "https://drive.google.com/file/d/1aBZQDDTtH6z-ZFvRopcCqVlXXrVNPmvc/view?usp=drive_link",
       },
     },
   ] satisfies CompetitionCategory[],
